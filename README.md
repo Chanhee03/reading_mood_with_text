@@ -148,6 +148,68 @@ dist/
     └── sentiment.json
 ```
 
+## 분석 서버
+
+감정 일기 앱([Emotion_Diary](https://github.com/LeejoonHen/Emotion_Diary))이 호출하는 HTTP 서버입니다(`server.py`). `main.py`와 같은 방식(감성사전 근거 단어 + 신조어 용례)으로 판독합니다.
+
+### 로컬 실행
+
+[설치](#설치)를 마친 뒤:
+
+```bash
+uvicorn server:app --port 8000
+```
+
+```bash
+curl -X POST localhost:8000/analyze -H 'Content-Type: application/json' \
+  -d '{"text": "친구가 약속을 또 어겨서 너무 짜증나고 실망스러워"}'
+```
+
+```json
+{
+  "primary": "ANGER",
+  "secondary": "SADNESS",
+  "composite": "시기",
+  "intensity": 7,
+  "confidence": 0.97,
+  "advice": "기분이 많이 상하셨겠어요. ...",
+  "evidence_words": ["짜증", "실망", "어기다"],
+  "neologisms": []
+}
+```
+
+환경변수 `APP_TOKEN`을 설정하면 `X-App-Token` 헤더가 같은 요청만 받습니다(없으면 401). 설정하지 않으면 토큰을 검사하지 않습니다.
+
+### Cloud Run 배포
+
+GCP 프로젝트 `moodi-analyzer-4b9904`, 서울 리전(`asia-northeast3`)에 배포되어 있습니다.
+
+- 주소: `https://moodi-analyzer-1069765214480.asia-northeast3.run.app/analyze`
+- `OPENAI_API_KEY`와 `APP_TOKEN`은 Secret Manager(`openai-api-key`, `app-token`)에서 읽습니다.
+- 업로드 파일은 `.gcloudignore`로 `Dockerfile`, `requirements.txt`, `main.py`, `server.py`, `data/neologisms.json`, `data/sentiment.json`만 남깁니다(평가 세트 제외). 감성사전은 비공개 컨테이너 이미지 안에만 들어갑니다.
+
+코드를 바꾼 뒤 다시 배포하려면(로컬 Docker 불필요, Cloud Build에서 빌드):
+
+```bash
+gcloud run deploy moodi-analyzer --source . \
+  --project moodi-analyzer-4b9904 --region asia-northeast3 \
+  --allow-unauthenticated --max-instances 1 --memory 1Gi --timeout 60 \
+  --set-secrets OPENAI_API_KEY=openai-api-key:latest,APP_TOKEN=app-token:latest
+```
+
+OpenAI 키를 바꾸려면 새 버전을 추가하고 새 리비전을 띄웁니다(인스턴스가 시작될 때 키를 읽음):
+
+```bash
+printf %s '<새 키>' | gcloud secrets versions add openai-api-key --data-file=- --project moodi-analyzer-4b9904
+gcloud run services update moodi-analyzer --project moodi-analyzer-4b9904 --region asia-northeast3 --update-labels key-rotated=<날짜>
+```
+
+앱 토큰 확인 (앱은 `flutter run --dart-define=APP_TOKEN=<토큰>`으로 실행):
+
+```bash
+gcloud secrets versions access latest --secret app-token --project moodi-analyzer-4b9904
+```
+
 ## 평가
 
 외부 감정 말뭉치에서 뽑은 정답 라벨로 판독 방식과 모델을 비교합니다. 앱 실행에는 필요 없고, 평가할 때만 씁니다.
@@ -208,6 +270,8 @@ python compare_sentiment.py --eval data/eval_external.json --models gpt-4.1 \
 ```
 main.py              # 감정 분석 CLI (신조어 탐지, GPT 호출, 결과 출력)
 main.spec            # PyInstaller 빌드 설정
+server.py            # 앱용 분석 서버 (POST /analyze)
+Dockerfile           # Cloud Run 배포용 이미지 (.dockerignore, .gcloudignore와 함께)
 emotions/            # 감정별 해양이 이미지 (<한글 감정 이름>.png, 예: 기쁨.png)
 data/neologisms.json # 신조어별 예시 대화 사전
 build_neologisms.py  # 신조어 사전 생성 스크립트
