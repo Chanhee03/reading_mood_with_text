@@ -2,3 +2,5 @@ openai==3.39.0
 pydantic==2.13.5
 python-dotenv==1.2.3
 kiwipiepy==0.24.1
+fastapi==0.165.1
+uvicorn==0.55.0

@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!main.py
+!server.py
+!data/neologisms.json
+!data/sentiment.json

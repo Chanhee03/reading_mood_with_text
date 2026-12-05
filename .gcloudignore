@@ -1,0 +1,9 @@
+*
+!Dockerfile
+!requirements.txt
+!main.py
+!server.py
+!data
+data/*
+!data/neologisms.json
+!data/sentiment.json
