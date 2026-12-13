@@ -1,0 +1,206 @@
+[
+ {
+  "text": "와, 내가 밤새 만든 자료에서 내 이름만 쏙 빠졌네. 참 고맙다.",
+  "label": "분노 / 서운함",
+  "primary": [
+   "ANGER"
+  ],
+  "secondary": [
+   "HURT"
+  ]
+ },
+ {
+  "text": "합격했다는 문자를 보고 웃었는데, 이제 정말 여기서 떠나야 한다는 생각에 한참을 앉아 있었어.",
+  "label": "슬픔 / 기쁨",
+  "primary": [
+   "SADNESS"
+  ],
+  "secondary": [
+   "JOY"
+  ]
+ },
+ {
+  "text": "안 불안하다고 하면 거짓말인데, 그렇다고 이번 기회를 놓치고 싶지는 않아.",
+  "label": "불안 / 기대",
+  "primary": [
+   "ANXIETY"
+  ],
+  "secondary": [
+   "EXCITEMENT",
+   "INTEREST",
+   "CRAVING"
+  ]
+ },
+ {
+  "text": "너라도 잘돼서 다행이야. 진심인데, 오늘은 네 축하 자리에 못 갈 것 같아.",
+  "label": "슬픔 / 안도",
+  "primary": [
+   "SADNESS"
+  ],
+  "secondary": [
+   "RELIEF"
+  ]
+ },
+ {
+  "text": "이제 연락 안 기다려도 되니까 편하네. 그런데 자꾸 휴대폰은 보게 된다.",
+  "label": "그리움 / 안도",
+  "primary": [
+   "NOSTALGIA",
+   "CRAVING"
+  ],
+  "secondary": [
+   "RELIEF"
+  ]
+ },
+ {
+  "text": "발표 망할 줄 알았는데 생각보다 괜찮았어. 다들 조용했던 게 조금 걸리긴 하지만.",
+  "label": "안도 / 불안",
+  "primary": [
+   "RELIEF"
+  ],
+  "secondary": [
+   "ANXIETY"
+  ]
+ },
+ {
+  "text": "아무렇지도 않아. 그냥 그 얘기는 오늘 더 안 했으면 좋겠어.",
+  "label": "서운함 / 슬픔",
+  "primary": [
+   "HURT"
+  ],
+  "secondary": [
+   "SADNESS"
+  ]
+ },
+ {
+  "text": "친구는 신나서 계속 얘기하는데, 나는 웃어 주는 것도 오늘은 좀 힘들더라.",
+  "label": "우울함 / 외로움",
+  "primary": [
+   "SADNESS"
+  ],
+  "secondary": [
+   "SADNESS"
+  ]
+ },
+ {
+  "text": "그때는 정말 무서웠는데, 지금 생각하면 내가 그렇게까지 떨었다는 게 좀 웃겨.",
+  "label": "즐거움 / 안도",
+  "primary": [
+   "AMUSEMENT"
+  ],
+  "secondary": [
+   "RELIEF"
+  ]
+ },
+ {
+  "text": "떨어져도 괜찮다고 생각했는데, 막상 결과를 보니 축하 댓글을 쓰다가 지웠어.",
+  "label": "실망 / 슬픔",
+  "primary": [
+   "DISAPPOINTMENT"
+  ],
+  "secondary": [
+   "SADNESS"
+  ]
+ },
+ {
+  "text": "드디어 아무도 나한테 기대하지 않네. 이제야 좀 숨이 쉬어진다.",
+  "label": "안도 / 해방감",
+  "primary": [
+   "RELIEF"
+  ],
+  "secondary": [
+   "RELIEF",
+   "JOY"
+  ]
+ },
+ {
+  "text": "별말 아닌 건 아는데, 하필 네가 그렇게 말하니까 계속 생각나.",
+  "label": "서운함 / 슬픔",
+  "primary": [
+   "HURT"
+  ],
+  "secondary": [
+   "SADNESS"
+  ]
+ },
+ {
+  "text": "다시 하라면 절대 못 하겠는데, 그때로 돌아갈 수 있다면 잠깐은 가 보고 싶어.",
+  "label": "그리움 / 두려움",
+  "primary": [
+   "NOSTALGIA",
+   "CRAVING"
+  ],
+  "secondary": [
+   "FEAR"
+  ]
+ },
+ {
+  "text": "오늘 하루 아무 일도 없었어. 그게 이렇게 좋을 줄은 몰랐네.",
+  "label": "만족감 / 안도",
+  "primary": [
+   "SATISFACTION"
+  ],
+  "secondary": [
+   "RELIEF"
+  ]
+ },
+ {
+  "text": "네 사과를 듣고 나니까 화낼 이유는 없어졌는데, 만나고 싶은 마음도 같이 없어졌어.",
+  "label": "실망 / 슬픔",
+  "primary": [
+   "DISAPPOINTMENT"
+  ],
+  "secondary": [
+   "SADNESS"
+  ]
+ },
+ {
+  "text": "내가 원하던 자리에 앉았는데, 왜 자꾸 누가 나보다 잘할 것 같지.",
+  "label": "불안 / 두려움",
+  "primary": [
+   "ANXIETY"
+  ],
+  "secondary": [
+   "FEAR"
+  ]
+ },
+ {
+  "text": "걱정해 줘서 고마워. 근데 괜찮냐는 말은 이제 그만 듣고 싶어.",
+  "label": "짜증 / 감사",
+  "primary": [
+   "ANGER",
+   "DISGUST"
+  ],
+  "secondary": []
+ },
+ {
+  "text": "이 정도면 잘 버틴 거지. 잘한 건지는 아직 모르겠지만.",
+  "label": "안도 / 실망",
+  "primary": [
+   "RELIEF"
+  ],
+  "secondary": [
+   "DISAPPOINTMENT"
+  ]
+ },
+ {
+  "text": "다 끝났네 ㅋㅋ 이제 진짜 어떡하지.",
+  "label": "불안 / 당혹감",
+  "primary": [
+   "ANXIETY"
+  ],
+  "secondary": [
+   "CONFUSION"
+  ]
+ },
+ {
+  "text": "내일 취소됐대. 아쉽다고 답장은 했는데 알람부터 껐어.",
+  "label": "안도 / 기쁨",
+  "primary": [
+   "RELIEF"
+  ],
+  "secondary": [
+   "JOY"
+  ]
+ }
+]
